@@ -1,5 +1,5 @@
 // 껍데기 파일만 저장 (앱 데이터는 저장하지 않음)
-const CACHE = 'hanwoo-shell-v1';
+const CACHE = 'hanwoo-shell-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
