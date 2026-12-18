@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B7DE9">
+<title>한우 농장 앱</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #F2F8FE; font-family: sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #help { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px; background: #fff;
+          border-top: 1px solid #d7e8fc; font-size: 17px; display: none; }
+  #help a { display: inline-block; margin-top: 8px; padding: 12px 16px; background: #2B7DE9; color: #fff;
+            border-radius: 10px; text-decoration: none; }
+</style>
+</head>
+<body>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbwERvBRvXow3PDLUhG389MziwZxJehzaCStUEsNACYWEi-XES-m0_5gmaj6IPyNNpLL/exec" allow="clipboard-write"></iframe>
+<div id="help">화면이 안 뜨면 구글 로그인이 필요할 수 있어요.<br>
+  <a href="https://script.google.com/macros/s/AKfycbwERvBRvXow3PDLUhG389MziwZxJehzaCStUEsNACYWEi-XES-m0_5gmaj6IPyNNpLL/exec" target="_blank" rel="noopener">구글 화면에서 열기</a></div>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  // 15초 안에 앱이 안 뜨는 경우를 대비해 안내 버튼 표시
+  var t = setTimeout(function(){ document.getElementById('help').style.display = 'block'; }, 15000);
+  document.getElementById('app').addEventListener('load', function(){ clearTimeout(t); });
+  document.getElementById('help').addEventListener('click', function(e){ if (e.target === this) this.style.display = 'none'; });
+</script>
+</body>
+</html>
