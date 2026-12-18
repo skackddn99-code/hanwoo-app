@@ -22,7 +22,15 @@
 <div id="help">화면이 비어 있으면 구글 로그인이 필요할 수 있어요. (빈 곳을 누르면 닫힘)<br>
   <a href="https://script.google.com/macros/s/AKfycbwERvBRvXow3PDLUhG389MziwZxJehzaCStUEsNACYWEi-XES-m0_5gmaj6IPyNNpLL/exec" target="_blank" rel="noopener">구글 화면에서 열기</a></div>
 <script>
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  if ('serviceWorker' in navigator) {
+    // sw.js는 브라우저 캐시 없이 매번 새로 확인
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); });
+    // 예전 껍데기가 떠 있을 때 새 서비스워커가 자리 잡으면 한 번만 새로 불러옴
+    var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    });
+  }
   // 15초 안에 앱이 안 뜨는 경우를 대비해 안내 버튼 표시
   // 앱이 다 뜨면 'hanwoo-ready' 신호가 옴 → 안내 버튼 숨김. 신호가 안 올 때만(로그인 풀림 등) 12초 뒤 버튼 표시
   var ready = false;
